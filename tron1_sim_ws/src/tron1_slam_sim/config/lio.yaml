@@ -1,0 +1,41 @@
+common:
+  imu_topic: /livox/imu
+  lid_topic: /livox/lidar
+  time_offset_lidar_to_imu: 0.0
+  time_sync_en: false
+mapping:
+  acc_cov: 0.01
+  b_acc_cov: 0.0001
+  b_gyr_cov: 0.0001
+  det_range: 25.0
+  extrinsic_R:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  extrinsic_T:
+  - 0.0
+  - 0.0
+  - 0.0
+  extrinsic_est_en: false
+  fov_degree: 360
+  gyr_cov: 0.001
+pcd_save:
+  interval: -1
+  pcd_save_en: false
+point_filter_num: 2
+preprocess:
+  blind: 0.55
+  lidar_type: 1
+  scan_line: 4
+publish:
+  dense_publish_en: true
+  path_en: true
+  scan_bodyframe_pub_en: true
+  scan_publish_en: true
+transform_point_pose_to_biped_body: false

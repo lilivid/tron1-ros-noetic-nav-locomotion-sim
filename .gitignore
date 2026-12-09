@@ -1,0 +1,27 @@
+# ROS / Catkin build artifacts
+build/
+devel/
+install/
+logs/
+.catkin_workspace
+
+# Python / C++ caches
+__pycache__/
+*.py[cod]
+*.o
+*.a
+*.cmake
+CMakeCache.txt
+CMakeFiles/
+
+# ROS bags, large temporary point clouds & logs
+*.bag
+*.bag.active
+*.log
+*.tmp
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

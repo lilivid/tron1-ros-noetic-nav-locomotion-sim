@@ -1,0 +1,7 @@
+<library path="lib/libtron1_wheel_brake_controller">
+  <class name="tron1_wheel_brake_controller/WheelBrakeController"
+         type="tron1_wheel_brake_controller::WheelBrakeController"
+         base_class_type="controller_interface::ControllerBase">
+    <description>Finite-torque PD braking of the two physical WF wheel joints.</description>
+  </class>
+</library>

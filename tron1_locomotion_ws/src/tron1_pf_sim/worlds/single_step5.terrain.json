@@ -1,0 +1,9 @@
+{
+  "riser_height_m": 0.05,
+  "x_start": 2.0,
+  "x_end": 4.3,
+  "width_m": 1.8,
+  "ascending_risers": 1,
+  "descending_risers": 1,
+  "collision": "static solid box, gravity and joint dynamics enabled"
+}

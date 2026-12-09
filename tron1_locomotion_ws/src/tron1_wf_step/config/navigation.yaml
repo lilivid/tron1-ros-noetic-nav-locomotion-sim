@@ -1,0 +1,221 @@
+GlobalPlanner:
+  allow_unknown: false
+  old_navfn_behavior: true
+  use_grid_path: true
+TebLocalPlannerROS:
+  acc_lim_theta: 0.5
+  acc_lim_x: 0.3
+  acc_lim_y: 0.2
+  dt_hysteresis: 0.05
+  dt_ref: 0.3
+  enable_homotopy_class_planning: false
+  feasibility_check_no_poses: 10
+  footprint_model:
+    type: polygon
+    vertices:
+    - - 0.808170941768951
+      - 0.24924444811936605
+    - - 0.6847997664982107
+      - 0.5470888126638953
+    - - 0.5551275378719515
+      - 0.6767610412901547
+    - - 0.2530083201621012
+      - 0.8019029187191244
+    - - -0.17684315700248757
+      - 0.8019029187191243
+    - - -0.4781377068422325
+      - 0.6771026299064056
+    - - -0.6422651667374533
+      - 0.5129751700111848
+    - - -0.7508670230583089
+      - 0.2507870955824812
+    - - -0.7508670230583089
+      - -0.2112263655036206
+    - - -0.6430799867653122
+      - -0.47144729037017435
+    - - -0.46930052373012676
+      - -0.6452267534053597
+    - - -0.24985671909196633
+      - -0.7361233534652378
+    - - 0.4239778295177956
+      - -0.7361233534652379
+    - - 0.6000869056189522
+      - -0.6631765856871433
+    - - 0.7114781405183946
+      - -0.5517853507877009
+    - - 0.808170941768951
+      - -0.318348278624762
+  free_goal_vel: false
+  include_costmap_obstacles: true
+  inflation_dist: 0.4
+  map_frame: camera_init
+  max_global_plan_lookahead_dist: 2.0
+  max_vel_theta: 0.15
+  max_vel_x: 0.2
+  max_vel_x_backwards: 0.15
+  max_vel_y: 0.035
+  min_obstacle_dist: 0.12
+  min_turning_radius: 0.0
+  odom_topic: odom
+  weight_kinematics_forward_drive: 10.0
+  weight_kinematics_nh: 0.0
+  xy_goal_tolerance: 0.18
+  yaw_goal_tolerance: 0.22
+  penalty_epsilon: 0.01
+  include_dynamic_obstacles: false
+base_global_planner: global_planner/GlobalPlanner
+base_local_planner: teb_local_planner/TebLocalPlannerROS
+controller_frequency: 10.0
+controller_patience: 20.0
+global_costmap:
+  footprint:
+  - - 0.808170941768951
+    - 0.24924444811936605
+  - - 0.6847997664982107
+    - 0.5470888126638953
+  - - 0.5551275378719515
+    - 0.6767610412901547
+  - - 0.2530083201621012
+    - 0.8019029187191244
+  - - -0.17684315700248757
+    - 0.8019029187191243
+  - - -0.4781377068422325
+    - 0.6771026299064056
+  - - -0.6422651667374533
+    - 0.5129751700111848
+  - - -0.7508670230583089
+    - 0.2507870955824812
+  - - -0.7508670230583089
+    - -0.2112263655036206
+  - - -0.6430799867653122
+    - -0.47144729037017435
+  - - -0.46930052373012676
+    - -0.6452267534053597
+  - - -0.24985671909196633
+    - -0.7361233534652378
+  - - 0.4239778295177956
+    - -0.7361233534652379
+  - - 0.6000869056189522
+    - -0.6631765856871433
+  - - 0.7114781405183946
+    - -0.5517853507877009
+  - - 0.808170941768951
+    - -0.318348278624762
+  footprint_padding: 0.02
+  global_frame: camera_init
+  inflation_layer:
+    cost_scaling_factor: 4.0
+    inflation_radius: 1.1003711555683127
+  obstacle_layer:
+    observation_sources: laser
+    track_unknown_space: true
+    laser:
+      topic: /scan
+      data_type: LaserScan
+      sensor_frame: base_footprint
+      marking: true
+      clearing: true
+      observation_persistence: 0.0
+      expected_update_rate: 0.0
+      obstacle_range: 10.0
+      raytrace_range: 12.0
+      inf_is_valid: false
+    footprint_clearing_enabled: false
+  plugins:
+  - name: static_layer
+    type: costmap_2d::StaticLayer
+  - name: obstacle_layer
+    type: costmap_2d::ObstacleLayer
+  - name: inflation_layer
+    type: costmap_2d::InflationLayer
+  publish_frequency: 1.0
+  resolution: 0.2
+  robot_base_frame: base_footprint
+  static_layer:
+    map_topic: /navigation_reference_map
+    subscribe_to_updates: true
+    track_unknown_space: true
+  transform_tolerance: 1.0
+  update_frequency: 3.0
+  track_unknown_space: true
+  always_send_full_costmap: true
+local_costmap:
+  footprint:
+  - - 0.808170941768951
+    - 0.24924444811936605
+  - - 0.6847997664982107
+    - 0.5470888126638953
+  - - 0.5551275378719515
+    - 0.6767610412901547
+  - - 0.2530083201621012
+    - 0.8019029187191244
+  - - -0.17684315700248757
+    - 0.8019029187191243
+  - - -0.4781377068422325
+    - 0.6771026299064056
+  - - -0.6422651667374533
+    - 0.5129751700111848
+  - - -0.7508670230583089
+    - 0.2507870955824812
+  - - -0.7508670230583089
+    - -0.2112263655036206
+  - - -0.6430799867653122
+    - -0.47144729037017435
+  - - -0.46930052373012676
+    - -0.6452267534053597
+  - - -0.24985671909196633
+    - -0.7361233534652378
+  - - 0.4239778295177956
+    - -0.7361233534652379
+  - - 0.6000869056189522
+    - -0.6631765856871433
+  - - 0.7114781405183946
+    - -0.5517853507877009
+  - - 0.808170941768951
+    - -0.318348278624762
+  footprint_padding: 0.02
+  global_frame: camera_init
+  height: 8.0
+  inflation_layer:
+    cost_scaling_factor: 4.0
+    inflation_radius: 1.1003711555683127
+  obstacle_layer:
+    observation_sources: laser
+    track_unknown_space: true
+    laser:
+      topic: /scan
+      data_type: LaserScan
+      sensor_frame: base_footprint
+      marking: true
+      clearing: true
+      observation_persistence: 0.0
+      expected_update_rate: 0.0
+      obstacle_range: 10.0
+      raytrace_range: 12.0
+      inf_is_valid: false
+    footprint_clearing_enabled: false
+  plugins:
+  - name: static_layer
+    type: costmap_2d::StaticLayer
+  - name: obstacle_layer
+    type: costmap_2d::ObstacleLayer
+  - name: inflation_layer
+    type: costmap_2d::InflationLayer
+  publish_frequency: 3.0
+  resolution: 0.2
+  robot_base_frame: base_footprint
+  rolling_window: true
+  static_layer:
+    map_topic: /navigation_reference_map
+    subscribe_to_updates: true
+    track_unknown_space: true
+  transform_tolerance: 1.0
+  update_frequency: 3.0
+  width: 8.0
+  track_unknown_space: true
+  always_send_full_costmap: true
+max_planning_retries: 5
+oscillation_distance: 0.25
+oscillation_timeout: 40.0
+planner_frequency: 1.0
+planner_patience: 10.0

@@ -1,0 +1,107 @@
+{
+  "package": "/home/tron1/tron1_locomotion_ws/src/tron1_wf_step",
+  "generated_without_starting_ros": true,
+  "ros_master_uri": "http://127.0.0.1:24333",
+  "gazebo_master_uri": "http://127.0.0.1:24366",
+  "locomotion_launch": "wf_step.launch",
+  "default_world": "six_baseline",
+  "industrial_layout": "spacious",
+  "bridge_source": "/mnt/e/大创/wsl/wheelfoot_step/optional_velocity_feedforward/nav_bridge_feedforward_candidate.py",
+  "bridge_source_sha256": "a5dd606ad7eb56463972775c02495b1038dd0ed64610843e795d4f7acb40b703",
+  "travel_feedback_enabled": true,
+  "travel_feedforward_enabled": true,
+  "navigation_origin_mode": "fixed_ground_projection_v1",
+  "precalibration_lio_hold": true,
+  "geometry_monitor_enabled": true,
+  "geometry_transient_hold": true,
+  "obstacle_guard_enabled": false,
+  "obstacle_guard_rotation_max_requested_translation": null,
+  "costmap_preserve_obstacles_requested": true,
+  "costmap_preserve_obstacles_enabled": true,
+  "costmap_footprint_clearing_enabled": false,
+  "costmap_observation_source": "/scan finite rays: marking and clearing, inf_is_valid=false",
+  "obstacle_guard_scan_source": null,
+  "obstacle_guard_activation": "always",
+  "geometry_monitor_scope": "Estimated-state primitive containment with latched stop; not certified stopping distance or true-state coverage.",
+  "footprint_source_sha256": "081d26b5cd75657c94134d560eb635b4ab311e11f20e0b261c9d1e274e87bc4d",
+  "deployed_bridge_sha256": "a5dd606ad7eb56463972775c02495b1038dd0ed64610843e795d4f7acb40b703",
+  "terrain_mapper_source_sha256": "fea3006584c25bcc7016dca8bbc62581d34d0dd996b86064d2f559aa7871ebad",
+  "terrain_floor_policy": "Confirmed persistent walls remain occupied and are excluded from terrain height-neighbor comparisons.",
+  "emergency_stop_topic": "/wf_step/emergency_stop (Bool; true latches, false explicitly releases)",
+  "footprint": [
+    [
+      0.808170941768951,
+      0.24924444811936605
+    ],
+    [
+      0.6847997664982107,
+      0.5470888126638953
+    ],
+    [
+      0.5551275378719515,
+      0.6767610412901547
+    ],
+    [
+      0.2530083201621012,
+      0.8019029187191244
+    ],
+    [
+      -0.17684315700248757,
+      0.8019029187191243
+    ],
+    [
+      -0.4781377068422325,
+      0.6771026299064056
+    ],
+    [
+      -0.6422651667374533,
+      0.5129751700111848
+    ],
+    [
+      -0.7508670230583089,
+      0.2507870955824812
+    ],
+    [
+      -0.7508670230583089,
+      -0.2112263655036206
+    ],
+    [
+      -0.6430799867653122,
+      -0.47144729037017435
+    ],
+    [
+      -0.46930052373012676,
+      -0.6452267534053597
+    ],
+    [
+      -0.24985671909196633,
+      -0.7361233534652378
+    ],
+    [
+      0.4239778295177956,
+      -0.7361233534652379
+    ],
+    [
+      0.6000869056189522,
+      -0.6631765856871433
+    ],
+    [
+      0.7114781405183946,
+      -0.5517853507877009
+    ],
+    [
+      0.808170941768951,
+      -0.318348278624762
+    ]
+  ],
+  "terrain_limits": {
+    "max_height": 0.4,
+    "step": 0.06,
+    "slope": 0.25
+  },
+  "dynamic_workflow": "Survey without pedestrians; freeze /terrain_mapper/freeze_map; only then introduce moving obstacles.",
+  "dynamic_tracking": false,
+  "frozen_static_map_is_saved": false,
+  "unknown_space": "traversability_map retains -1; navigation_reference_map treats unknown as blocked",
+  "acceptance": "Generated assets only. WF physics, six steps, slope, navigation and pedestrians require separate runtime acceptance."
+}

@@ -1,0 +1,101 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded: [/Global Options1, /Official office map1, /TRON1 wheel-foot model1]
+      Splitter Ratio: 0.5
+    Tree Height: 650
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 35; 39; 47
+    Fixed Frame: map
+    Frame Rate: 30
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid (1 m)
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 100
+      Color: 70; 75; 85
+      Alpha: 0.3
+    - Class: rviz/Map
+      Name: Official office map
+      Enabled: true
+      Topic: /map
+      Alpha: 1
+      Color Scheme: map
+      Draw Behind: true
+    - Class: rviz/Map
+      Name: Local obstacle costmap
+      Enabled: true
+      Topic: /move_base/local_costmap/costmap
+      Alpha: 0.45
+      Color Scheme: costmap
+      Draw Behind: false
+    - Class: rviz/RobotModel
+      Name: TRON1 wheel-foot model
+      Enabled: true
+      Robot Description: robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+      TF Prefix: ""
+      Update Interval: 0
+    - Class: rviz/LaserScan
+      Name: Simulated planar LiDAR
+      Enabled: true
+      Topic: /scan
+      Size (Pixels): 3
+      Size (m): 0.035
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 245; 155; 45
+      Decay Time: 0
+      Use Fixed Frame: true
+    - Class: rviz/Path
+      Name: GlobalPlanner route
+      Enabled: true
+      Topic: /move_base/GlobalPlanner/plan
+      Color: 0; 210; 255
+      Line Style: Lines
+      Line Width: 0.05
+      Buffer Length: 1
+    - Class: rviz/Path
+      Name: TEB local trajectory
+      Enabled: true
+      Topic: /move_base/TebLocalPlannerROS/local_plan
+      Color: 50; 255; 100
+      Line Style: Lines
+      Line Width: 0.06
+      Buffer Length: 1
+    - Class: rviz/Polygon
+      Name: Conservative navigation footprint
+      Enabled: true
+      Topic: /move_base/local_costmap/footprint
+      Color: 255; 75; 120
+      Alpha: 1
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/SetInitialPose
+      Topic: /initialpose
+    - Class: rviz/SetGoal
+      Topic: /move_base_simple/goal
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Name: Current View
+      Target Frame: map
+      Angle: 0
+      Scale: 42
+      X: -7.3
+      Y: 2.5
+Window Geometry:
+  Width: 1440
+  Height: 950
+  X: 40
+  Y: 30

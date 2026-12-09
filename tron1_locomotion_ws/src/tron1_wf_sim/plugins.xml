@@ -1,0 +1,1 @@
+<library path="lib/libtron1_wf_direct"><class name="tron1_wf_sim/DirectWfSim" type="tron1_wf_sim::DirectWfSim" base_class_type="gazebo_ros_control::RobotHWSim"><description>Direct simulation-only hybrid joint interface.</description></class></library>

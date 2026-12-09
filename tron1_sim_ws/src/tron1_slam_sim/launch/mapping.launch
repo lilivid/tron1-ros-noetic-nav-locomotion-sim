@@ -1,0 +1,36 @@
+<launch>
+<arg name="rviz" default="true"/><arg name="survey" default="true"/>
+<param name="use_sim_time" value="true"/>
+<include file="$(find gazebo_ros)/launch/empty_world.launch"><arg name="world_name" value="$(find tron1_slam_sim)/worlds/warehouse.world"/><arg name="gui" value="false"/><arg name="paused" value="false"/></include>
+<node pkg="tron1_slam_sim" type="sensor_adapter.py" name="sensor_adapter" output="screen"/>
+<rosparam command="load" file="$(find tron1_slam_sim)/config/lio.yaml"/>
+<param name="feature_extract_enable" value="false"/><param name="point_filter_num" value="1"/><param name="max_iteration" value="5"/><param name="filter_size_surf" value="0.15"/><param name="filter_size_map" value="0.15"/><param name="cube_side_length" value="100"/><param name="runtime_pos_log_enable" value="false"/>
+<node pkg="fast_lio" type="fastlio_mapping" name="laserMapping" output="log" required="true"/>
+<rosparam command="load" file="$(find tron1_slam_sim)/config/sam.yaml"/>
+<node pkg="fast_lio_sam_sc_qn" type="fast_lio_sam_sc_qn_node" name="slam_backend" output="log" required="true"/>
+<node pkg="tron1_slam_sim" type="lio_bridge.py" name="lio_bridge"/>
+<node pkg="tf2_ros" type="static_transform_publisher" name="body_frame" args="0 0 0 0 0 0 body1 body"/>
+<node pkg="tf2_ros" type="static_transform_publisher" name="cloud_body_frame" args="0 0 0 0 0 0 body bodys"/>
+<node pkg="tf2_ros" type="static_transform_publisher" name="ground_frame" args="0 0 -0.85 0 0 0 body base_footprint"/>
+<node pkg="tf2_ros" type="static_transform_publisher" name="official_map_axes" args="0 0 0 0 0 3.141592653589793 camera_init map"/>
+<node pkg="tf2_ros" type="static_transform_publisher" name="visual_frame" args="0.02144 0 0.015 0 0 0 body base_Link"/>
+<param name="robot_description" textfile="$(find robot_description)/pointfoot/WF_TRON1A/urdf/robot.urdf"/>
+<node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher"/>
+<node pkg="tron1_nav_sim" type="display_joints.py" name="display_joints"/>
+<node pkg="octomap_server" type="octomap_server_node" name="octomap">
+<param name="frame_id" value="camera_init"/><param name="base_frame_id" value="body"/><param name="resolution" value="0.15"/>
+<param name="sensor_model/max_range" value="25.0"/><param name="pointcloud_min_z" value="-0.70"/><param name="pointcloud_max_z" value="2.5"/>
+<param name="occupancy_min_z" value="-0.65"/><param name="occupancy_max_z" value="1.3"/><param name="filter_ground" value="false"/>
+<param name="latch" value="true"/><remap from="cloud_in" to="/cloud_registered_body"/>
+</node>
+<node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node" name="scan_projection">
+<remap from="cloud_in" to="/cloud_registered_body"/><param name="target_frame" value="body"/>
+<param name="min_height" value="-0.60"/><param name="max_height" value="0.5"/><param name="range_min" value="0.55"/><param name="range_max" value="25.0"/><param name="angle_increment" value="0.01745329252"/><param name="scan_time" value="0.1"/>
+</node>
+<node pkg="move_base" type="move_base" name="move_base" output="log">
+<rosparam command="load" file="$(find sentry_nav)/w1_param/base_global_planner_param.yaml"/><rosparam command="load" file="$(find sentry_nav)/w1_param/teb_local_planner_params.yaml"/><rosparam command="load" file="$(find tron1_slam_sim)/config/navigation.yaml"/>
+</node>
+<node pkg="tron1_slam_sim" type="audit.py" name="slam_audit"/>
+<node if="$(arg survey)" pkg="tron1_slam_sim" type="survey.py" name="survey" output="screen"/>
+<node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz_slam" args="-d $(find tron1_slam_sim)/config/slam.rviz"/>
+</launch>

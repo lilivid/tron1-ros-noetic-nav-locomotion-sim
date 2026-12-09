@@ -1,0 +1,115 @@
+GlobalPlanner:
+  allow_unknown: false
+  old_navfn_behavior: true
+  use_grid_path: true
+TebLocalPlannerROS:
+  acc_lim_theta: 0.5
+  acc_lim_x: 0.3
+  acc_lim_y: 0.3
+  dt_hysteresis: 0.05
+  dt_ref: 0.3
+  enable_homotopy_class_planning: false
+  feasibility_check_no_poses: 10
+  footprint_model:
+    type: polygon
+    vertices: &id001
+    - - -0.32
+      - -0.24
+    - - -0.32
+      - 0.24
+    - - 0.32
+      - 0.24
+    - - 0.32
+      - -0.24
+  free_goal_vel: false
+  include_costmap_obstacles: true
+  inflation_dist: 0.4
+  map_frame: camera_init
+  max_global_plan_lookahead_dist: 2.0
+  max_vel_theta: 0.3
+  max_vel_x: 0.25
+  max_vel_x_backwards: 0.15
+  max_vel_y: 0.0
+  min_obstacle_dist: 0.12
+  min_turning_radius: 0.0
+  odom_topic: odom
+  weight_kinematics_forward_drive: 10.0
+  weight_kinematics_nh: 1000.0
+  xy_goal_tolerance: 0.22
+  yaw_goal_tolerance: 0.25
+base_global_planner: global_planner/GlobalPlanner
+base_local_planner: teb_local_planner/TebLocalPlannerROS
+controller_frequency: 10.0
+controller_patience: 20.0
+global_costmap:
+  footprint: *id001
+  footprint_padding: 0.02
+  global_frame: camera_init
+  inflation_layer:
+    cost_scaling_factor: 4.0
+    inflation_radius: 0.45
+  obstacle_layer:
+    laser:
+      clearing: true
+      data_type: LaserScan
+      marking: true
+      obstacle_range: 10.0
+      raytrace_range: 12.0
+      sensor_frame: base_footprint
+      topic: scan
+    observation_sources: laser
+  plugins:
+  - name: static_layer
+    type: costmap_2d::StaticLayer
+  - name: obstacle_layer
+    type: costmap_2d::ObstacleLayer
+  - name: inflation_layer
+    type: costmap_2d::InflationLayer
+  publish_frequency: 1.0
+  resolution: 0.2
+  robot_base_frame: base_footprint
+  static_layer:
+    map_topic: /traversability_map
+    subscribe_to_updates: true
+  transform_tolerance: 1.0
+  update_frequency: 3.0
+local_costmap:
+  footprint: *id001
+  footprint_padding: 0.02
+  global_frame: camera_init
+  height: 8.0
+  inflation_layer:
+    cost_scaling_factor: 4.0
+    inflation_radius: 0.45
+  obstacle_layer:
+    laser:
+      clearing: true
+      data_type: LaserScan
+      marking: true
+      obstacle_range: 10.0
+      raytrace_range: 12.0
+      sensor_frame: base_footprint
+      topic: scan
+    observation_sources: laser
+  plugins:
+  - name: static_layer
+    type: costmap_2d::StaticLayer
+  - name: obstacle_layer
+    type: costmap_2d::ObstacleLayer
+  - name: inflation_layer
+    type: costmap_2d::InflationLayer
+  publish_frequency: 3.0
+  resolution: 0.2
+  robot_base_frame: base_footprint
+  rolling_window: true
+  static_layer:
+    map_topic: /traversability_map
+    subscribe_to_updates: true
+  transform_tolerance: 1.0
+  update_frequency: 3.0
+  width: 8.0
+max_planning_retries: 5
+oscillation_distance: 0.25
+oscillation_timeout: 40.0
+planner_frequency: 1.0
+planner_patience: 10.0

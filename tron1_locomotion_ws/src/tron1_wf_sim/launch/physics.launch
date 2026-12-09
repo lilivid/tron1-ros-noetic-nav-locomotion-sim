@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<launch>
+<arg name="urdf" default="$(find tron1_wf_sim)/urdf/wf.urdf" /><arg name="gui" default="false" />
+<param name="use_sim_time" value="true" />
+<param name="robot_type" value="WF_TRON1A" />
+<param name="use_gazebo" value="true" />
+<rosparam file="$(find pointfoot_gazebo)/config/default_point_foot.yaml" command="load" />
+<param name="robot_description" textfile="$(arg urdf)" />
+<include file="$(find gazebo_ros)/launch/empty_world.launch"><arg name="world_name" value="$(find tron1_wf_sim)/worlds/warehouse.world" /><arg name="gui" value="$(arg gui)" /><arg name="paused" value="true" /></include>
+<node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" args="-param robot_description -urdf -z 0.82 -model tron1_wf" output="screen" />
+<rosparam>joint_state_controller: {type: joint_state_controller/JointStateController, publish_rate: 50}</rosparam>
+<node name="controller_starter" pkg="tron1_wf_sim" type="start_controllers.py" output="screen" />
+<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+<rosparam file="$(find robot_controllers)/config/controllers.yaml" command="load" />
+<param name="policyFile" value="$(find robot_controllers)/config/pointfoot/WF_TRON1A/policy/$(env RL_TYPE)/policy.onnx" />
+<param name="encoderFile" value="$(find robot_controllers)/config/pointfoot/WF_TRON1A/policy/$(env RL_TYPE)/encoder.onnx" />
+<rosparam file="$(find robot_controllers)/config/pointfoot/WF_TRON1A/params.yaml" command="load" />
+<rosparam file="$(find robot_hw)/config/robot_hw.yaml" command="load" />
+<rosparam file="$(find robot_hw)/config/joystick.yaml" command="load" />
+</launch>

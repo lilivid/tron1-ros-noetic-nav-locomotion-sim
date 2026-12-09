@@ -1,0 +1,836 @@
+{
+  "units": "metres and radians",
+  "frame": "Gazebo world",
+  "mode": "industrial",
+  "industrial_layout_configuration": {
+    "environment_variable": "WF_INDUSTRIAL_LAYOUT",
+    "selected": "spacious",
+    "default": "legacy",
+    "supported": [
+      "legacy",
+      "spacious"
+    ],
+    "northern_fixture_translation_y_m": 1.5,
+    "scope": "Process-wide finite arena and landmarks; industrial northern rack uses the same translation. Southern fixtures/crates, six stair dimensions and centre crossing acceptance are unchanged."
+  },
+  "width_configuration": {
+    "environment_variable": "WF_TERRAIN_WIDTH",
+    "selected_m": 3.0,
+    "default_m": 2.0,
+    "supported_m": [
+      2.0,
+      3.0
+    ],
+    "profile": "wide_3m_experiment",
+    "scope": "Shared stair, platform and ramp width; physical centre-corridor acceptance remains body |y| <= .70 m and support |y| <= .92 m."
+  },
+  "validation_status": "Geometry verified separately; WF six-step locomotion and navigation are NOT established by this file.",
+  "basis": "A 5 cm single-step PF experiment provides an initial test height, not a proven WF operating envelope.",
+  "floor": {
+    "x": [
+      -2.0,
+      16.0
+    ],
+    "y": [
+      -3.0,
+      8.0
+    ],
+    "z": 0.0,
+    "finite_collision": true
+  },
+  "boundary_walls": [
+    {
+      "name": "boundary_south",
+      "x": 7.0,
+      "y": -3.0,
+      "z": 1.0,
+      "sx": 18.0,
+      "sy": 0.15,
+      "sz": 2.0,
+      "color": ".74 .73 .67 1"
+    },
+    {
+      "name": "boundary_north",
+      "x": 7.0,
+      "y": 8.0,
+      "z": 1.0,
+      "sx": 18.0,
+      "sy": 0.15,
+      "sz": 2.0,
+      "color": ".74 .73 .67 1"
+    },
+    {
+      "name": "boundary_west",
+      "x": -2.0,
+      "y": 2.5,
+      "z": 1.0,
+      "sx": 0.15,
+      "sy": 11.0,
+      "sz": 2.0,
+      "color": ".74 .73 .67 1"
+    },
+    {
+      "name": "boundary_east",
+      "x": 16.0,
+      "y": 2.5,
+      "z": 1.0,
+      "sx": 0.15,
+      "sy": 11.0,
+      "sz": 2.0,
+      "color": ".74 .73 .67 1"
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "landmark_1",
+      "x": -0.9,
+      "y": -1.8,
+      "sx": 0.4,
+      "sy": 0.55,
+      "height": 1.5
+    },
+    {
+      "name": "landmark_2",
+      "x": 1.4,
+      "y": -2.0,
+      "sx": 0.5,
+      "sy": 0.4,
+      "height": 1.9
+    },
+    {
+      "name": "landmark_3",
+      "x": 4.1,
+      "y": -1.9,
+      "sx": 0.45,
+      "sy": 0.65,
+      "height": 1.6
+    },
+    {
+      "name": "landmark_4",
+      "x": 7.8,
+      "y": -2.0,
+      "sx": 0.55,
+      "sy": 0.4,
+      "height": 2.0
+    },
+    {
+      "name": "landmark_5",
+      "x": 11.6,
+      "y": -1.9,
+      "sx": 0.45,
+      "sy": 0.55,
+      "height": 1.7
+    },
+    {
+      "name": "landmark_6",
+      "x": -1.0,
+      "y": 6.4,
+      "sx": 0.5,
+      "sy": 0.4,
+      "height": 1.8
+    },
+    {
+      "name": "landmark_7",
+      "x": 2.0,
+      "y": 6.7,
+      "sx": 0.45,
+      "sy": 0.6,
+      "height": 1.5
+    },
+    {
+      "name": "landmark_8",
+      "x": 5.6,
+      "y": 6.5,
+      "sx": 0.6,
+      "sy": 0.4,
+      "height": 2.0
+    },
+    {
+      "name": "landmark_9",
+      "x": 9.4,
+      "y": 6.6,
+      "sx": 0.45,
+      "sy": 0.65,
+      "height": 1.7
+    },
+    {
+      "name": "landmark_10",
+      "x": 12.1,
+      "y": 6.5,
+      "sx": 0.4,
+      "sy": 0.5,
+      "height": 1.4
+    }
+  ],
+  "stairs": {
+    "ascending_risers": 6,
+    "descending_risers": 0,
+    "riser_height": 0.05,
+    "tread_length": 0.8,
+    "width": 3.0,
+    "maximum_height": 0.3,
+    "x": [
+      2.0,
+      6.8
+    ],
+    "y": [
+      -1.5,
+      1.5
+    ],
+    "treads": [
+      {
+        "index": 1,
+        "x": [
+          2.0,
+          2.8
+        ],
+        "z": 0.05
+      },
+      {
+        "index": 2,
+        "x": [
+          2.8,
+          3.6
+        ],
+        "z": 0.1
+      },
+      {
+        "index": 3,
+        "x": [
+          3.6,
+          4.4
+        ],
+        "z": 0.15
+      },
+      {
+        "index": 4,
+        "x": [
+          4.4,
+          5.2
+        ],
+        "z": 0.2
+      },
+      {
+        "index": 5,
+        "x": [
+          5.2,
+          6.0
+        ],
+        "z": 0.25
+      },
+      {
+        "index": 6,
+        "x": [
+          6.0,
+          6.8
+        ],
+        "z": 0.3
+      }
+    ],
+    "riser_faces": [
+      {
+        "index": 1,
+        "x": 2.0,
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "z_from": 0.0,
+        "z_to": 0.05,
+        "height": 0.05,
+        "edge": "sharp vertical face; no bevel"
+      },
+      {
+        "index": 2,
+        "x": 2.8,
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "z_from": 0.05,
+        "z_to": 0.1,
+        "height": 0.05,
+        "edge": "sharp vertical face; no bevel"
+      },
+      {
+        "index": 3,
+        "x": 3.6,
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "z_from": 0.1,
+        "z_to": 0.15,
+        "height": 0.05,
+        "edge": "sharp vertical face; no bevel"
+      },
+      {
+        "index": 4,
+        "x": 4.4,
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "z_from": 0.15,
+        "z_to": 0.2,
+        "height": 0.05,
+        "edge": "sharp vertical face; no bevel"
+      },
+      {
+        "index": 5,
+        "x": 5.2,
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "z_from": 0.2,
+        "z_to": 0.25,
+        "height": 0.05,
+        "edge": "sharp vertical face; no bevel"
+      },
+      {
+        "index": 6,
+        "x": 6.0,
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "z_from": 0.25,
+        "z_to": 0.3,
+        "height": 0.05,
+        "edge": "sharp vertical face; no bevel"
+      }
+    ]
+  },
+  "summit_platform": {
+    "x": [
+      6.8,
+      7.8
+    ],
+    "width": 3.0,
+    "height": 0.3,
+    "additional_risers": 0
+  },
+  "ramp": {
+    "x": [
+      7.8,
+      10.2
+    ],
+    "y": [
+      -1.5,
+      1.5
+    ],
+    "width": 3.0,
+    "height_start": 0.3,
+    "height_end": 0.0,
+    "horizontal_run": 2.4,
+    "slope": -0.125,
+    "slope_degrees": 7.125016348901798,
+    "collision": "Closed wedge mesh, identical to visual; continuous joins with summit and floor."
+  },
+  "collision": {
+    "static": true,
+    "identical_visual_geometry": true,
+    "friction_mu": 0.8,
+    "robot_support_plugins": false,
+    "pose_setting_plugins": false
+  },
+  "simulation_timing": {
+    "max_step_size": 0.002,
+    "real_time_factor": 0.15,
+    "real_time_update_rate": 75.0
+  },
+  "route_world": [
+    {
+      "name": "approach",
+      "x": 1.25,
+      "y": 0.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "summit",
+      "x": 7.3,
+      "y": 0.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "ramp_exit",
+      "x": 11.3,
+      "y": 0.0,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "name": "return_east",
+      "x": 11.3,
+      "y": 3.5,
+      "yaw": 3.141592653589793
+    },
+    {
+      "name": "return_west",
+      "x": 0.0,
+      "y": 3.5,
+      "yaw": -1.5707963267948966
+    },
+    {
+      "name": "home",
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": 0.0
+    }
+  ],
+  "ordered_detection_stations": [
+    {
+      "name": "before_stairs",
+      "x": 1.4,
+      "y": 0.0,
+      "surface_z": 0.0,
+      "kind": "ground"
+    },
+    {
+      "name": "tread_1",
+      "x": 2.4,
+      "y": 0.0,
+      "surface_z": 0.05,
+      "kind": "tread",
+      "tread_index": 1,
+      "x_interval": [
+        2.0,
+        2.8
+      ]
+    },
+    {
+      "name": "tread_2",
+      "x": 3.2,
+      "y": 0.0,
+      "surface_z": 0.1,
+      "kind": "tread",
+      "tread_index": 2,
+      "x_interval": [
+        2.8,
+        3.6
+      ]
+    },
+    {
+      "name": "tread_3",
+      "x": 4.0,
+      "y": 0.0,
+      "surface_z": 0.15,
+      "kind": "tread",
+      "tread_index": 3,
+      "x_interval": [
+        3.6,
+        4.4
+      ]
+    },
+    {
+      "name": "tread_4",
+      "x": 4.8,
+      "y": 0.0,
+      "surface_z": 0.2,
+      "kind": "tread",
+      "tread_index": 4,
+      "x_interval": [
+        4.4,
+        5.2
+      ]
+    },
+    {
+      "name": "tread_5",
+      "x": 5.6,
+      "y": 0.0,
+      "surface_z": 0.25,
+      "kind": "tread",
+      "tread_index": 5,
+      "x_interval": [
+        5.2,
+        6.0
+      ]
+    },
+    {
+      "name": "tread_6",
+      "x": 6.4,
+      "y": 0.0,
+      "surface_z": 0.3,
+      "kind": "tread",
+      "tread_index": 6,
+      "x_interval": [
+        6.0,
+        6.8
+      ]
+    },
+    {
+      "name": "summit_platform",
+      "x": 7.3,
+      "y": 0.0,
+      "surface_z": 0.3,
+      "kind": "platform",
+      "x_interval": [
+        6.8,
+        7.8
+      ]
+    },
+    {
+      "name": "ramp_1",
+      "x": 8.2,
+      "y": 0.0,
+      "surface_z": 0.25,
+      "kind": "ramp"
+    },
+    {
+      "name": "ramp_2",
+      "x": 9.0,
+      "y": 0.0,
+      "surface_z": 0.15,
+      "kind": "ramp"
+    },
+    {
+      "name": "ramp_3",
+      "x": 9.8,
+      "y": 0.0,
+      "surface_z": 0.05,
+      "kind": "ramp"
+    },
+    {
+      "name": "after_ramp",
+      "x": 10.8,
+      "y": 0.0,
+      "surface_z": 0.0,
+      "kind": "ground"
+    }
+  ],
+  "crossing_acceptance_design": {
+    "world_evidence": "Verify the loaded SDF, six distinct riser faces, mesh SHA256, and the actual robot collision geometry before accepting a run.",
+    "continuous_corridor": {
+      "x": [
+        1.4,
+        10.8
+      ],
+      "maximum_abs_body_y": 0.7,
+      "maximum_abs_support_contact_y": 0.92
+    },
+    "stations": "Observe ordered ascent, summit, ramp, and floor stations continuously; reject jumps, resets, or bypasses.",
+    "support_evidence": "Require contact/proximity evidence from BOTH actual retained wheel collision shapes on every tread and the top platform; use WF wheel geometry, not the PF .032 m sphere radius.",
+    "exit": "Both supports must leave the ramp beyond x=10.2 and settle on floor; full patrol additionally requires reaching home with zero command and stable pose.",
+    "report": "Report physical crossing and navigation separately; no result may be inferred from a planned path or a rendered image.",
+    "localization_separation": "World height/stations and Gazebo truth are acceptance-only; navigation uses measured LIO and lidar."
+  },
+  "industrial_solids": [
+    {
+      "name": "rack1_post_-1_-1",
+      "x": 2.24,
+      "y": -2.335,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack1_post_-1_1",
+      "x": 2.24,
+      "y": -1.7649999999999997,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack1_post_1_-1",
+      "x": 3.76,
+      "y": -2.335,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack1_post_1_1",
+      "x": 3.76,
+      "y": -1.7649999999999997,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack1_shelf1",
+      "x": 3.0,
+      "y": -2.05,
+      "z": 0.35,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack1_shelf2",
+      "x": 3.0,
+      "y": -2.05,
+      "z": 0.95,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack1_shelf3",
+      "x": 3.0,
+      "y": -2.05,
+      "z": 1.55,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack1_back",
+      "x": 3.0,
+      "y": -1.7499999999999998,
+      "z": 0.9,
+      "sx": 1.6,
+      "sy": 0.05,
+      "sz": 1.8,
+      "color": ".32 .38 .43 1"
+    },
+    {
+      "name": "rack2_post_-1_-1",
+      "x": 5.24,
+      "y": -2.335,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack2_post_-1_1",
+      "x": 5.24,
+      "y": -1.7649999999999997,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack2_post_1_-1",
+      "x": 6.76,
+      "y": -2.335,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack2_post_1_1",
+      "x": 6.76,
+      "y": -1.7649999999999997,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack2_shelf1",
+      "x": 6.0,
+      "y": -2.05,
+      "z": 0.35,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack2_shelf2",
+      "x": 6.0,
+      "y": -2.05,
+      "z": 0.95,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack2_shelf3",
+      "x": 6.0,
+      "y": -2.05,
+      "z": 1.55,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack2_back",
+      "x": 6.0,
+      "y": -1.7499999999999998,
+      "z": 0.9,
+      "sx": 1.6,
+      "sy": 0.05,
+      "sz": 1.8,
+      "color": ".32 .38 .43 1"
+    },
+    {
+      "name": "rack3_post_-1_-1",
+      "x": 7.140000000000001,
+      "y": 6.165,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack3_post_-1_1",
+      "x": 7.140000000000001,
+      "y": 6.735,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack3_post_1_-1",
+      "x": 8.66,
+      "y": 6.165,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack3_post_1_1",
+      "x": 8.66,
+      "y": 6.735,
+      "z": 0.9,
+      "sx": 0.08,
+      "sy": 0.08,
+      "sz": 1.8,
+      "color": ".20 .26 .31 1"
+    },
+    {
+      "name": "rack3_shelf1",
+      "x": 7.9,
+      "y": 6.45,
+      "z": 0.35,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack3_shelf2",
+      "x": 7.9,
+      "y": 6.45,
+      "z": 0.95,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack3_shelf3",
+      "x": 7.9,
+      "y": 6.45,
+      "z": 1.55,
+      "sx": 1.6,
+      "sy": 0.65,
+      "sz": 0.06,
+      "color": ".45 .48 .50 1"
+    },
+    {
+      "name": "rack3_back",
+      "x": 7.9,
+      "y": 6.75,
+      "z": 0.9,
+      "sx": 1.6,
+      "sy": 0.05,
+      "sz": 1.8,
+      "color": ".32 .38 .43 1"
+    },
+    {
+      "name": "storage_crate_1",
+      "x": 4.3,
+      "y": 1.95,
+      "z": 0.5,
+      "sx": 1.2,
+      "sy": 0.7,
+      "sz": 1.0,
+      "color": ".62 .41 .20 1"
+    },
+    {
+      "name": "storage_crate_2",
+      "x": 7.0,
+      "y": 1.95,
+      "z": 0.65,
+      "sx": 0.9,
+      "sy": 0.7,
+      "sz": 1.3,
+      "color": ".62 .41 .20 1"
+    },
+    {
+      "name": "storage_crate_3",
+      "x": 10.8,
+      "y": -2.0,
+      "z": 0.55,
+      "sx": 1.0,
+      "sy": 0.75,
+      "sz": 1.1,
+      "color": ".62 .41 .20 1"
+    }
+  ],
+  "pedestrian_future_design": {
+    "implemented": false,
+    "recommended_test_area": "Flat return aisle; first test after static six-step acceptance.",
+    "crossing_center_world": [
+      5.6,
+      3.5
+    ],
+    "motion_endpoints_world": [
+      [
+        5.6,
+        2.8
+      ],
+      [
+        5.6,
+        5.6
+      ]
+    ],
+    "second_crossing_x_world": 6.6,
+    "endpoint_status": "Design recommendation only; independent full-cycle geometry and measured dynamic navigation/contact tests are required.",
+    "initial_speed_mps": 0.3,
+    "speed_limit_mps": 0.6,
+    "initial_acceleration_limit_mps2": 0.5,
+    "physics": {
+      "body": "Non-static rigid body, gravity and contact enabled; cylinder/capsule envelope, radius .25 m, height 1.7 m, mass about 70 kg.",
+      "drive": "Bounded force/torque controller or a physical mobile base; do not use SetWorldPose, teleportation, or a visual-only Gazebo actor.",
+      "contacts": "Collision must match the visible body; its contact response cannot be disabled to let the robot pass through.",
+      "stability": "A physically constrained upright body/base must be validated separately; do not rely on undocumented kinematic overrides."
+    },
+    "observability": {
+      "sensor": "The same simulated lidar must intersect the body collision and emit moving returns with correct scan timestamps.",
+      "navigation": "Use measured current obstacle points and finite-lived local obstacle observations; do not add pedestrian ground-truth poses to navigation.",
+      "mapping": "Keep the static reference map separate from dynamic local occupancy, so a walker is not permanently accumulated as a wall."
+    },
+    "acceptance": "Log real collision/contact evidence, scan visibility, speed, closest approach, braking, and collision-free route completion; animation alone cannot pass."
+  },
+  "artifacts": {
+    "world_path": "/home/tron1/tron1_locomotion_ws/src/tron1_wf_step/worlds/six_industrial.world",
+    "world_sha256": "ebf70e7cd72661837172967b4e728206b243f37092d5a304ad18d1c317fbe8f4",
+    "ramp_mesh_path": "/home/tron1/tron1_locomotion_ws/src/tron1_wf_step/worlds/six_industrial_ramp.dae",
+    "ramp_mesh_sha256": "b4b91494f7ceb86135b67b36a4e76990e0ab76151743278413206515c2a0a8ad"
+  },
+  "terrain_generator_world_sha256": "5d716a322492fe710e51578b964c617b103b0985f3713d3b9272df9c616c378d",
+  "final_preparation": {
+    "camera_pose": "5.6 -2.4 12.5 0 1.28 1.5707963",
+    "environment_contact_plugin": true,
+    "source": "prepare.py after camera, contact plugin and simulation timing changes"
+  }
+}

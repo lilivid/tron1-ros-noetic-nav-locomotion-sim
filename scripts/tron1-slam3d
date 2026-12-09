@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -eo pipefail
+source /home/tron1/tron1_sim_ws/devel/setup.bash
+export ROS_MASTER_URI=http://127.0.0.1:24312 ROS_HOSTNAME=127.0.0.1
+case "${1:-start}" in
+start) exec bash /mnt/e/大创/wsl/slam3d/run.sh ;;
+stop) exec python3 /mnt/e/大创/wsl/slam3d/stop.py ;;
+save) exec rosrun tron1_slam_sim save_map.py ;;
+*) echo 'Usage: tron1-slam3d {start|stop|save}'; exit 2 ;;
+esac

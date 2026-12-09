@@ -1,0 +1,4 @@
+wheel_brake_controller:
+  type: tron1_wheel_brake_controller/WheelBrakeController
+  kp: 30.0
+  kd: 3.0

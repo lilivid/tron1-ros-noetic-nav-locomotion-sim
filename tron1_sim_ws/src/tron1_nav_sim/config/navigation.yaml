@@ -1,0 +1,72 @@
+controller_frequency: 10.0
+controller_patience: 12.0
+planner_frequency: 1.0
+planner_patience: 5.0
+max_planning_retries: 3
+oscillation_timeout: 20.0
+oscillation_distance: 0.25
+base_global_planner: global_planner/GlobalPlanner
+base_local_planner: teb_local_planner/TebLocalPlannerROS
+GlobalPlanner:
+  allow_unknown: false
+TebLocalPlannerROS:
+  odom_topic: odom
+  map_frame: map
+  max_vel_x: 0.55
+  max_vel_x_backwards: 0.15
+  max_vel_y: 0.0
+  max_vel_theta: 0.8
+  acc_lim_x: 0.5
+  acc_lim_theta: 0.8
+  min_turning_radius: 0.0
+  dt_ref: 0.3
+  dt_hysteresis: 0.05
+  max_global_plan_lookahead_dist: 3.0
+  xy_goal_tolerance: 0.18
+  yaw_goal_tolerance: 0.15
+  free_goal_vel: false
+  footprint_model:
+    type: polygon
+    vertices: [[-0.6, -0.25], [-0.6, 0.25], [0.6, 0.25], [0.6, -0.25]]
+  min_obstacle_dist: 0.15
+  inflation_dist: 0.4
+  include_costmap_obstacles: true
+  feasibility_check_no_poses: 10
+  enable_homotopy_class_planning: false
+global_costmap:
+  global_frame: map
+  robot_base_frame: base_footprint
+  transform_tolerance: 0.5
+  update_frequency: 3.0
+  publish_frequency: 1.0
+  resolution: 0.05
+  footprint: [[-0.6, -0.25], [-0.6, 0.25], [0.6, 0.25], [0.6, -0.25]]
+  footprint_padding: 0.02
+  plugins:
+    - {name: static_layer, type: 'costmap_2d::StaticLayer'}
+    - {name: obstacle_layer, type: 'costmap_2d::ObstacleLayer'}
+    - {name: inflation_layer, type: 'costmap_2d::InflationLayer'}
+  static_layer: {map_topic: map}
+  obstacle_layer:
+    observation_sources: laser
+    laser: {data_type: LaserScan, topic: scan, marking: true, clearing: true, obstacle_range: 10.0, raytrace_range: 12.0}
+  inflation_layer: {inflation_radius: 0.65, cost_scaling_factor: 4.0}
+local_costmap:
+  global_frame: odom
+  robot_base_frame: base_footprint
+  transform_tolerance: 0.5
+  rolling_window: true
+  width: 8.0
+  height: 8.0
+  resolution: 0.05
+  update_frequency: 10.0
+  publish_frequency: 3.0
+  footprint: [[-0.6, -0.25], [-0.6, 0.25], [0.6, 0.25], [0.6, -0.25]]
+  footprint_padding: 0.02
+  plugins:
+    - {name: obstacle_layer, type: 'costmap_2d::ObstacleLayer'}
+    - {name: inflation_layer, type: 'costmap_2d::InflationLayer'}
+  obstacle_layer:
+    observation_sources: laser
+    laser: {data_type: LaserScan, topic: scan, marking: true, clearing: true, obstacle_range: 10.0, raytrace_range: 12.0}
+  inflation_layer: {inflation_radius: 0.65, cost_scaling_factor: 4.0}

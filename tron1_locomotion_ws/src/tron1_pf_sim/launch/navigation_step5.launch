@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<launch>
+<param name="use_sim_time" value="true" />
+<node pkg="tron1_pf_sim" type="sensor_adapter.py" name="sensor_adapter" output="screen" />
+<rosparam command="load" file="$(find tron1_slam_sim)/config/lio.yaml" />
+<param name="feature_extract_enable" value="false" /><param name="point_filter_num" value="2" /><param name="max_iteration" value="5" /><param name="filter_size_surf" value="0.15" /><param name="filter_size_map" value="0.15" /><param name="cube_side_length" value="100" /><param name="runtime_pos_log_enable" value="false" />
+<node pkg="fast_lio" type="fastlio_mapping" name="laserMapping" output="log" required="true" />
+<rosparam command="load" file="$(find tron1_slam_sim)/config/sam.yaml" />
+<node pkg="fast_lio_sam_sc_qn" type="fast_lio_sam_sc_qn_node" name="slam_backend" output="log" required="true" />
+<node pkg="tf2_ros" type="static_transform_publisher" name="body_frame" args="0 0 0 0 0 0 body1 body" />
+<node pkg="tf2_ros" type="static_transform_publisher" name="cloud_body_frame" args="0 0 0 0 0 0 body bodys" />
+<node pkg="tf2_ros" type="static_transform_publisher" name="official_map_axes" args="0 0 0 0 0 3.141592653589793 camera_init map" />
+<node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node" name="scan_projection">
+<remap from="cloud_in" to="/terrain_obstacles" /><param name="target_frame" value="base_footprint" />
+<param name="min_height" value="-10" /><param name="max_height" value="10" /><param name="range_min" value="0.55" /><param name="range_max" value="25.0" /><param name="angle_increment" value="0.01745329252" /><param name="scan_time" value="0.1" />
+</node>
+<node pkg="move_base" type="move_base" name="move_base" output="log">
+<rosparam command="load" file="$(find sentry_nav)/w1_param/base_global_planner_param.yaml" /><rosparam command="load" file="$(find sentry_nav)/w1_param/teb_local_planner_params.yaml" /><rosparam command="load" file="$(find tron1_pf_sim)/config/navigation_step5.yaml" />
+</node>
+<node pkg="rviz" type="rviz" name="rviz_slam" args="-d $(find tron1_pf_sim)/config/terrain.rviz" />
+<group><remap from="/cmd_vel" to="/policy/cmd_vel" /><include file="$(find tron1_pf_sim)/launch/physics.launch"><arg name="urdf" value="$(find tron1_pf_sim)/urdf/pf_lidar.urdf" /><arg name="world" value="single_step5" /></include></group><node pkg="tf2_ros" type="static_transform_publisher" name="lidar_to_base" args="0 0 -0.2 0 0 0 body base_Link" /><node pkg="tron1_pf_sim" type="nav_bridge_step5.py" name="pf_nav_bridge" /><node pkg="tron1_pf_sim" type="terrain_mapper.py" name="terrain_mapper" output="log"><param name="debug_npz_path" value="/mnt/e/大创/wsl/pointfoot/results/step5/mapper-debug.npz" /><param name="maximum_step" value=".06" type="double" /></node><param name="/PointfootCfg/control/damping" value="2.5" type="double" /><param name="/pf_experiment/gait_frequency" value="1.5" type="double" /></launch>

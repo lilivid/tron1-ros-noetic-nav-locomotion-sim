@@ -1,0 +1,12 @@
+height: 1332
+map: /home/tron1/tron1_ws/src/fast-lio-mapping_and_localization-sc-qn/fast_lio_localization_sc_qn/2d_nav_map/limx_map.yaml
+obstacle:
+  x: -7.046296999999999
+  y: 8.077741000000003
+  yaw: 0
+origin:
+- -23.571297
+- -48.897259
+- 0.0
+resolution: 0.05
+width: 875

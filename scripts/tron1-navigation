@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eo pipefail
+case "${1:-start}" in
+  start) exec bash /mnt/e/大创/wsl/simulation/start-desktop.sh ;;
+  obstacle) exec bash /mnt/e/大创/wsl/simulation/start-desktop.sh obstacle:=true demo:=true ;;
+  demo) exec bash /mnt/e/大创/wsl/simulation/run-demo.sh ;;
+  stop) exec python3 /mnt/e/大创/wsl/simulation/stop-sim.py ;;
+  *) echo 'Usage: tron1-navigation {start|obstacle|demo|stop}' >&2; exit 2 ;;
+esac

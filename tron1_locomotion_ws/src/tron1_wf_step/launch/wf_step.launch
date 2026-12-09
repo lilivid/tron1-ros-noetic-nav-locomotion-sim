@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<launch>
+<arg name="z" default=".925" /><arg name="gui" default="false" /><arg name="world" default="flat" />
+<arg name="x" default="0" /><arg name="y" default="0" /><arg name="yaw" default="0" />
+<arg name="urdf" default="$(find tron1_wf_step)/urdf/wf.urdf" />
+<param name="use_sim_time" value="true" /><param name="robot_type" value="WF_TRON1A" /><param name="use_gazebo" value="true" />
+<rosparam file="$(find pointfoot_gazebo)/config/default_point_foot.yaml" command="load" />
+<param name="robot_description" textfile="$(arg urdf)" />
+<include file="$(find gazebo_ros)/launch/empty_world.launch"><arg name="world_name" value="$(find tron1_wf_step)/worlds/$(arg world).world" /><arg name="gui" value="$(arg gui)" /><arg name="paused" value="true" /></include>
+<node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" args="-param robot_description -urdf -z $(arg z) -x $(arg x) -y $(arg y) -Y $(arg yaw) -model tron1_wf" output="screen" />
+<rosparam>joint_state_controller: {type: joint_state_controller/JointStateController, publish_rate: 50}</rosparam>
+<node name="controller_starter" pkg="tron1_wf_step" type="start_controllers.py" output="screen" />
+<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+<rosparam file="$(find robot_controllers)/config/controllers.yaml" command="load" />
+<param name="policyFile" value="$(find robot_controllers)/config/pointfoot/PF_TRON1A/policy/$(env RL_TYPE)/policy.onnx" />
+<param name="encoderFile" value="$(find robot_controllers)/config/pointfoot/PF_TRON1A/policy/$(env RL_TYPE)/encoder.onnx" />
+<rosparam file="$(find robot_controllers)/config/pointfoot/PF_TRON1A/params.yaml" command="load" />
+<param name="/PointfootCfg/stand_mode/stand_duration" value="0.05" />
+<rosparam file="$(find robot_hw)/config/robot_hw.yaml" command="load" />
+<rosparam file="$(find robot_hw)/config/joystick.yaml" command="load" />
+<rosparam file="$(find tron1_wf_step)/config/wheel_brake.yaml" command="load" /><param name="/PointfootCfg/control/stiffness" value="50" type="double" /><param name="/PointfootCfg/control/damping" value="3" type="double" /><param name="/pf_experiment/gait_frequency" value="1.5" type="double" /><param name="/pf_experiment/gait_height" value=".1" type="double" /><param name="/pf_experiment/gait_duration" value=".5" type="double" /><param name="/pf_experiment/gait_offset" value=".5" type="double" /><param name="/wheel_brake_controller/kp" value="60" type="double" /><param name="/wheel_brake_controller/kd" value="4.24" type="double" /></launch>

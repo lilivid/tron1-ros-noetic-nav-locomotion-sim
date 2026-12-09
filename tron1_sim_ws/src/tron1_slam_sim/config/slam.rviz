@@ -1,0 +1,77 @@
+Panels:
+- Class: rviz/Displays
+  Name: Displays
+- Class: rviz/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Fixed Frame: camera_init
+    Background Color: 26; 30; 38
+    Frame Rate: 15
+  Displays:
+  - Class: rviz/MarkerArray
+    Name: Live 3D occupancy map
+    Enabled: true
+    Marker Topic: /occupied_cells_vis_array
+  - Class: rviz/PointCloud2
+    Name: Live 3D scan
+    Enabled: true
+    Topic: /cloud_registered
+    Queue Size: 2
+    Size (Pixels): 2
+    Style: Points
+    Color Transformer: AxisColor
+    Axis: Z
+    Position Transformer: XYZ
+    Decay Time: 0
+    Alpha: 1
+    Use Fixed Frame: true
+    Autocompute Value Bounds: true
+  - Class: rviz/RobotModel
+    Name: TRON1 WF model
+    Enabled: true
+    Robot Description: robot_description
+  - Class: rviz/Path
+    Name: LIO trajectory
+    Enabled: true
+    Topic: /path
+    Color: 255; 210; 60
+    Line Style: Billboards
+    Line Width: 0.04
+  - Class: rviz/Marker
+    Name: Loop closures
+    Enabled: true
+    Marker Topic: /loop_detection
+  - Class: rviz/Map
+    Name: Live navigation grid
+    Enabled: false
+    Topic: /projected_map
+    Alpha: 0.4
+  - Class: rviz/Path
+    Name: Navigation plan
+    Enabled: true
+    Topic: /move_base/GlobalPlanner/plan
+    Color: 50; 255; 150
+  Tools:
+  - Class: rviz/Interact
+  - Class: rviz/MoveCamera
+  - Class: rviz/Select
+  - Class: rviz/SetGoal
+    Topic: /move_base_simple/goal
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 28
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.3
+      Pitch: 0.65
+      Yaw: 0.7
+      Target Frame: camera_init
+Window Geometry:
+  Width: 1500
+  Height: 940
+  X: 30
+  Y: 20
